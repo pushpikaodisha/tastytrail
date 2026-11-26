@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TastyTrail - Premium Culinary Recipe & Meal Planner</title>
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="tasty-trail-theme">
+
+    <!-- Top Sticky Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark pt-3 pb-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <span class="logo-accent-trail"><i class="fa-solid fa-utensils me-2"></i>Tasty</span><span class="logo-light-trail">Trail</span>
+            </a>
+            <button class="btn btn-cart-trigger position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#shoppingListPanel">
+                <i class="fa-solid fa-basket-shopping fs-5"></i>
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartCountBadge">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="container my-5">
+        
+        <!-- Hero Header -->
+        <div class="row align-items-center mb-5">
+            <div class="col-lg-6">
+                <h1 class="welcome-text-trail">Savor Every Bite</h1>
+                <p class="subtitle-text-trail">Discover curated chef recipes, design your custom weekly meal schedule, and compile grocery lists in one unified system.</p>
+            </div>
+            <!-- Search & Filters -->
+            <div class="col-lg-6 mt-3 mt-lg-0">
+                <div class="search-box-wrapper-trail">
+                    <i class="fa-solid fa-magnifying-glass search-icon-trail"></i>
+                    <input type="text" id="recipeSearchInput" class="form-control-trail" placeholder="Search delicious recipes (e.g. Pasta, Salad)...">
+                </div>
+            </div>
+        </div>
+
+        <!-- Recipe Category Tabs -->
+        <div class="category-tabs-trail mb-4">
+            <button class="tab-btn-trail active" onclick="filterRecipes('all')">All Recipes</button>
+            <button class="tab-btn-trail" onclick="filterRecipes('breakfast')"><i class="fa-solid fa-egg me-1"></i> Breakfast</button>
+            <button class="tab-btn-trail" onclick="filterRecipes('lunch')"><i class="fa-solid fa-burger me-1"></i> Lunch</button>
+            <button class="tab-btn-trail" onclick="filterRecipes('dinner')"><i class="fa-solid fa-bowl-food me-1"></i> Dinner</button>
+            <button class="tab-btn-trail" onclick="filterRecipes('dessert')"><i class="fa-solid fa-cookie-bite me-1"></i> Dessert</button>
+        </div>
+
+        <div class="row g-4">
+            <!-- Left Side: Recipes Grid -->
+            <div class="col-xl-8">
+                <div class="row g-4" id="recipesGridContainer">
+                    <!-- Loaded dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Right Side: Weekly Meal Prep Planner -->
+            <div class="col-xl-4">
+                <div class="glass-card-trail">
+                    <h3 class="card-title-trail"><i class="fa-regular fa-calendar-days text-accent-trail me-2"></i>Weekly Meal Prep</h3>
+                    <p class="card-desc-trail">Click "+" next to any meal slot to instantly assign your active recipe choice.</p>
+
+                    <!-- Active Recipe Selection Box -->
+                    <div class="active-selection-box mb-4">
+                        <div class="small-title-trail">Active Recipe Choice</div>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="fw-bold" id="activeRecipeText">Select a recipe below</span>
+                            <span class="badge bg-warning text-dark px-2" id="activeRecipeCategory">None</span>
+                        </div>
+                    </div>
+
+                    <!-- Weekly Slots -->
+                    <div class="weekly-planner-list" id="weeklyPlannerList">
+                        <!-- Populated dynamically via JS (Monday to Sunday) -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Offcanvas Shopping Grocery List Sidebar -->
+    <div class="offcanvas offcanvas-end text-bg-dark shopping-offcanvas-trail" tabindex="-1" id="shoppingListPanel">
+        <div class="offcanvas-header border-bottom-trail">
+            <h5 class="offcanvas-title font-playfair fw-bold"><i class="fa-solid fa-basket-shopping me-2 text-accent-trail"></i>Grocery Shopping List</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column justify-content-between">
+            <div>
+                <p class="small text-muted-trail mb-3">Add items from recipes or type custom groceries below.</p>
+                
+                <!-- Quick Add Item Input -->
+                <div class="input-group mb-3">
+                    <input type="text" id="customGroceriesInput" class="form-control-trail-small" placeholder="Add custom item (e.g. 2x Milk)">
+                    <button class="btn btn-accent-trail btn-sm px-3" id="btnAddGrocery"><i class="fa-solid fa-plus"></i></button>
+                </div>
+
+                <div class="list-group-trail scrollable-list-trail" id="groceryListItems">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <div class="pt-3 border-top-trail mt-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="text-muted-trail">Total items:</span>
+                    <span class="fw-bold fs-5" id="groceryTotalCount">0</span>
+                </div>
+                <button class="btn btn-outline-warning w-100 btn-sm mb-2" id="btnExportGroceryList"><i class="fa-solid fa-file-export me-2"></i>Export Grocery List (.txt)</button>
+                <button class="btn btn-outline-danger w-100 btn-sm mb-2" id="btnClearGroceryList"><i class="fa-solid fa-trash-can me-2"></i>Wipe Shopping List</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recipe Detail Modal Popup -->
+    <div class="modal fade" id="recipeDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content text-bg-dark modal-card-trail">
+                <div class="modal-header border-bottom-trail">
+                    <h4 class="modal-title font-playfair fw-bold" id="modalRecipeTitle">Recipe Name</h4>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-4">
+                        <!-- Left inside column: Description and meta tags -->
+                        <div class="col-md-5">
+                            <div class="modal-recipe-meta mb-3">
+                                <span class="badge bg-accent-trail-badge me-2" id="modalRecipeCategory">Breakfast</span>
+                                <span class="text-muted-trail small" id="modalRecipeTime"><i class="fa-regular fa-clock me-1"></i> 25 mins</span>
+                            </div>
+                            <p id="modalRecipeDesc" class="text-muted-trail small-line-height">Tasty recipe description details appear here.</p>
+                            
+                            <hr class="card-divider-trail">
+                            
+                            <h5 class="font-playfair fw-bold mb-3">Chef Ingredients</h5>
+                            <ul class="modal-ingredients-list" id="modalIngredientsList">
+                                <!-- Loaded dynamically via JS -->
+                            </ul>
+                            
+                            <button class="btn btn-accent-trail w-100 btn-sm mt-3" id="btnModalAddAllIngredients"><i class="fa-solid fa-cart-plus me-2"></i>Add All Ingredients</button>
+                        </div>
+                        <!-- Right inside column: Cooking steps -->
+                        <div class="col-md-7 border-start-trail">
+                            <h5 class="font-playfair fw-bold mb-3">Preparation & Cooking Steps</h5>
+                            <div class="scrollable-modal-steps" id="modalStepsList">
+                                <!-- Loaded dynamically via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 text-muted-trail border-top-trail">
+        <p class="mb-0 small">TastyTrail • Responsive Client-Side Culinary Portal</p>
+    </footer>
+
+    <!-- Bootstrap & Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
