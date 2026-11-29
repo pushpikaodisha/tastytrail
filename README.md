@@ -4,16 +4,22 @@
 
 ![HTML5 / CSS3](https://img.shields.io/badge/HTML5_%2F_CSS3-1e293b?style=flat-square) ![Bootstrap 5](https://img.shields.io/badge/Bootstrap_5-1e293b?style=flat-square) ![Vanilla ES6 JS](https://img.shields.io/badge/Vanilla_ES6_JS-1e293b?style=flat-square) ![LocalStorage API](https://img.shields.io/badge/LocalStorage_API-1e293b?style=flat-square) ![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
-![TastyTrail Official Banner](assets/banner.svg)
+![TastyTrail Official Banner](docs/banner.svg)
 
 ## 📌 Executive Overview
 Warm, responsive culinary web app with category filtering, ingredient modal walkthroughs, interactive 7-day meal slot assignment, and a persistent grocery shopping checklist.
+
+### Key Features
+- Filterable recipe explorer with modal step-by-step culinary walkthroughs
+- Interactive 7-day meal prep planner with daily recipe slot assignment
+- Persistent grocery shopping checklist synced in `localStorage`
+- One-click `.txt` grocery and weekly meal summary export
 
 ---
 
 ## 🏛️ System Architecture
 
-![TastyTrail Architecture Diagram](assets/diagram.svg)
+![TastyTrail Architecture Diagram](docs/diagram.svg)
 
 ---
 
@@ -21,7 +27,7 @@ Warm, responsive culinary web app with category filtering, ingredient modal walk
 
 Below is a genuine live capture rendered from the running local application:
 
-![TastyTrail Live Interface](assets/screenshot.png)
+![TastyTrail Live Interface](docs/preview.png)
 
 ---
 
